@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-235913-95EE-ZeckendorfPolynomialMaximumOrderComplexity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do the following two bounds hold for every monic polynomial $P\\in\\mathbb Z[X]$ of degree $d\\ge 2$ with $P(\\mathbb N_0)\\subseteq\\mathbb N_0$? Write $S_{Z,P}=(s_Z(P(n))\\bmod 2)_{n\\ge 0}$. The conjecture asserts that there are positive real constants $c,C$ and an integer $N_0\\ge 2$, which may depend on $P$, such that for every integer $N\\ge N_0$,\n$$\ncN^{1/(2d)}\\le M(S_{Z,P},N)\\le CN^{1/(2d)}.\n$$",
+          "title": "Maximum order complexity of polynomial Zeckendorf subsequences",
+          "value": "The conjecture asks whether the exponent in the authors’ lower bound gives the growth rate of maximum order complexity for every polynomial subsequence in the stated class."
+        },
+        "zh": {
+          "statement": "设 $P\\in\\mathbb Z[X]$ 为次数 $d\\ge 2$ 的首一多项式，且 $P(\\mathbb N_0)\\subseteq\\mathbb N_0$。令 $S_{Z,P}=(s_Z(P(n))\\bmod 2)_{n\\ge 0}$。对每个这样的 $P$，是否存在可依赖于 $P$ 的正实数 $c,C$ 和整数 $N_0\\ge 2$，使每个整数 $N\\ge N_0$ 都满足\n$$\ncN^{1/(2d)}\\le M(S_{Z,P},N)\\le CN^{1/(2d)}\\;?\n$$",
+          "title": "Zeckendorf 多项式子序列的最大阶复杂度",
+          "value": "这一猜想询问作者所得下界中的指数，是否给出了上述每个多项式子序列最大阶复杂度的增长阶。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Damien Jamet",
+          "Pierre Popoli",
+          "Thomas Stoll"
+        ],
+        "locator": "arXiv preprint 2106.09959, version 1, Section 3.2, Conjecture 3, page 18. The polynomial class is specified in Section 1.3, page 6, and maximum order complexity in Definition 1, page 2.",
+        "path": "README.md",
+        "prior_credit": "Jamet, Popoli and Stoll stated the conjecture and proved its lower bound in Theorem 2. TrureTuring refuted the conjecture using a cube root lower bound for the square subsequence, with a Lucas number construction related to Stoll’s Proposition 2.5.",
+        "revision": "1ab208db4e1cfb3c3f545a6d7ce92a21d2faf008",
+        "sha256": "f51337f896a03ab9dfec5bc31176af6978577e14e7168928ca8cda0382c91dc4"
+      },
+      "state": "preparing",
+      "target_digest": "6ba57e07956168309d14b92d48543c9641c056387ccf73ffd0306dd4ba778e6d"
+    }
+  }
 }
