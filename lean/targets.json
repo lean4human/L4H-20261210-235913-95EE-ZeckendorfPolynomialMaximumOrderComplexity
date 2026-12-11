@@ -24,6 +24,30 @@
           "value": "这一猜想询问作者所得下界中的指数，是否给出了上述每个多项式子序列最大阶复杂度的增长阶。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes zero among the sample indices and values. Both constant-history cases follow Definition 1 at length two and above. One can always choose an eventual threshold at least two.",
+        "correspondence": {
+          "conclusion": "For each polynomial there exist two strictly positive real constants and a threshold such that every longer prefix satisfies both weak inequalities at the stated exponent.",
+          "correspondence": "The frozen manuscript and Lean target agree on the polynomial domain, the sampled sequence, the finite-prefix feedback definition, and the quantifier order and direction of both estimates.",
+          "definitions": "Definition 1 on page two specifies least positive feedback on the nonconstant-history branch and the two constant-history cases. Definition 5 and the digit-sum passage on pages four and five prescribe the Fibonacci convention and parity sequence.",
+          "hypotheses": "Section 1.3 on page six specifies monic integer polynomials preserving the nonnegative integers for the sampled word used in the conjecture. The conjecture requires degree at least two.",
+          "reviewer": "site-review-kNAJrpgwRr4xzsjn-DmR81v3WJbvRDUFuucXrcDoJVk",
+          "scope": "The target is the complete original conjecture. The monic square polynomial in the later Trureturing result supplies a counterexample to the upper estimate for that full universal claim.",
+          "source_statement": "Jamet, Popoli and Stoll’s arXiv version one, Section 3.2, Conjecture 3 on page eighteen, asks for the two eventual bounds with exponent one divided by twice the polynomial degree."
+        },
+        "dependencies": "The frozen Lean input imports Mathlib, including the canonical Zeckendorf expansion, multivariable polynomial evaluation and real powers. The separate candidate disproof uses the pinned Trureturing square-subsequence lower bound.",
+        "domains": "Polynomial coefficients and evaluation are integral. Sample indices, legal values and prefix lengths are natural numbers. Bits lie in the field with two elements. Both estimates and their constants are real.",
+        "evidence": {
+          "audit_sha256": "e6c6f38bccf66ac3bb32d9cb44c60c75dbc98644add780ab543c14fb42adb14c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eeeec6bba9cf03b22c6e0ea84bb86037fee732ca626753561ce091ff17faaa5b"
+        },
+        "nonvacuity": "The monic square polynomial is admissible. Prefix lengths above a natural threshold are unbounded. The least-feedback definition also has a witness at length one more than the prefix length.",
+        "preparer": "site-publication-1ab208db4e1cfb3c3f545a6d7ce92a21d2faf008",
+        "reviewer": "site-review-kNAJrpgwRr4xzsjn-DmR81v3WJbvRDUFuucXrcDoJVk",
+        "source_sha256": "f51337f896a03ab9dfec5bc31176af6978577e14e7168928ca8cda0382c91dc4",
+        "target_digest": "6ba57e07956168309d14b92d48543c9641c056387ccf73ffd0306dd4ba778e6d"
+      },
       "source": {
         "authors": [
           "Damien Jamet",
@@ -36,7 +60,7 @@
         "revision": "1ab208db4e1cfb3c3f545a6d7ce92a21d2faf008",
         "sha256": "f51337f896a03ab9dfec5bc31176af6978577e14e7168928ca8cda0382c91dc4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6ba57e07956168309d14b92d48543c9641c056387ccf73ffd0306dd4ba778e6d"
     }
   }

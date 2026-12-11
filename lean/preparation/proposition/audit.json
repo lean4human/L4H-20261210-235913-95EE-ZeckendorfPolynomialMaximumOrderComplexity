@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The evaluation premise includes input zero and permits output zero. Degrees zero and one lie outside the requested range.",
+      "clause": "polynomial-domain",
+      "conclusion": "Every polynomial satisfying those premises is subject to both estimates on its own parity subsequence.",
+      "definitions": "Polynomial over the integers implements the coefficient ring, and natural degree agrees with ordinary degree for monic polynomials of degree at least two.",
+      "dependencies": "Only Mathlib polynomial, integer and natural-number definitions are used in these premises. No solution theorem enters the target.",
+      "hypotheses": "The first three premises require leading coefficient one, degree at least two, and a nonnegative evaluation at every nonnegative integer.",
+      "nonvacuity": "The polynomial given by the square of the indeterminate has leading coefficient one, degree two, and nonnegative values at each natural input.",
+      "quantifiers": "The outer quantifier ranges over each integer-coefficient polynomial. The evaluation condition separately quantifies over every natural input.",
+      "scope_and_credit": "Section 1.3 introduces the polynomial class for the notation used in Conjecture 3. Jamet, Popoli and Stoll are the original proposers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The expansion of zero is empty, and the unit uses the Fibonacci number at index two. Starting at index two avoids including the duplicate unit at index one.",
+      "clause": "zeckendorf-digits",
+      "conclusion": "Counting canonical summands and casting their count to the field with two elements gives the required parity bit.",
+      "definitions": "Mathlib supplies the canonical Fibonacci index list with indices starting at two and separated by at least two. The list length counts occupied digits.",
+      "dependencies": "The canonical expansion and Fibonacci conventions come from Mathlib. The fixed upstream square proof also uses this same canonical index list.",
+      "hypotheses": "The digit argument is the natural value of an integer polynomial evaluation. The target premise ensures that conversion preserves that value.",
+      "nonvacuity": "Zero and one are valid digit arguments, and their canonical index lists have lengths zero and one respectively.",
+      "quantifiers": "The digit convention applies to every nonnegative argument. The sampled definition evaluates the polynomial at each natural index.",
+      "scope_and_credit": "Definition 5 on page four and the digit sum on page five provide the conventions used in the original Conjecture 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first sampled bit comes from the polynomial value at zero. An evaluation of zero gives the bit zero.",
+      "clause": "sampled-word",
+      "conclusion": "The complexity on each side of the estimate uses the word obtained from those bits at consecutive argument indices.",
+      "definitions": "The term evaluates the polynomial at the index, computes the canonical expansion of the value, and reads the parity of its length in ZMod two.",
+      "dependencies": "The only operations needed here are Mathlib polynomial evaluation, conversion from nonnegative integers, Zeckendorf expansion and the natural cast into ZMod two.",
+      "hypotheses": "Nonnegative values ensure the integer-to-natural conversion preserves the input to the digit sum for all indices.",
+      "nonvacuity": "The square polynomial supplies a full word on the natural numbers beginning with the parity bits at zero and one.",
+      "quantifiers": "The word is indexed by every natural number in its usual order, starting at zero. Each admissible polynomial supplies a separate word.",
+      "scope_and_credit": "Section 1.3 introduces the sampled word, and Section 3.2 reuses that notation in Jamet, Popoli and Stoll’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the last eligible start the successor is the final bit of the prefix. Starts whose successor lies beyond the prefix are excluded.",
+      "clause": "least-positive-feedback",
+      "conclusion": "The next bit equals the evaluation of the chosen polynomial on that history. The index condition is exactly the upper bound on start indices in Definition 1.",
+      "definitions": "Fin of the memory length indexes the consecutive history from its first bit through its last bit. Nat.find chooses the least positive fitting length.",
+      "dependencies": "Mathlib provides multivariable polynomial evaluation and the least-natural-witness operator. Arithmetic proves that the search set is inhabited.",
+      "hypotheses": "The branch applies to prefixes of length at least two whose first N minus one terms are not all equal. The input alphabet is the two-element field.",
+      "nonvacuity": "The fitting-length search has a witness because at length N plus one there is no start index inside the prefix. The least positive witness still determines the value.",
+      "quantifiers": "For each positive memory length, a single feedback polynomial must work for every natural start index whose successor lies inside the prefix.",
+      "scope_and_credit": "This is the general branch of Definition 1 on page two of the original preprint, using the same feedback rule for all starts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A prefix of length two has a one-bit history, so this branch gives zero or one. The Lean extension below length two is outside the estimates.",
+      "clause": "constant-prefix",
+      "conclusion": "Agreement of the final bit gives complexity zero. A final bit different from the common value gives complexity N minus one.",
+      "definitions": "The common history value equals the first bit because the history is nonempty for every prefix length in Definition 1.",
+      "dependencies": "The branch uses natural indices, binary equality and classical decidability. It needs no analysis or external complexity bound.",
+      "hypotheses": "The original convention applies at prefix length at least two when all history bits agree, whatever the value of that common bit.",
+      "nonvacuity": "At length two, the histories of an all-zero word and of a word beginning with zero then one realize the two different outcomes.",
+      "quantifiers": "The guard checks every index smaller than N minus one. The last bit is then compared with the first bit as a separate test.",
+      "scope_and_credit": "Both values are explicitly prescribed by Definition 1. They are copied into the target before the least-positive-memory case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any threshold for eventual bounds can be raised to two. A quantifier over integers at or above that threshold is equivalent to the natural quantifier here.",
+      "clause": "eventual-quantifiers",
+      "conclusion": "The same ordered pair of constants must witness both estimates for all sufficiently large prefix lengths of the chosen sequence.",
+      "definitions": "The explicit threshold implements the paper’s eventual quantifier in the natural prefix domain, with both constants chosen before the length varies.",
+      "dependencies": "The translation of the eventual quantifier uses elementary natural order and real positivity. The target statement does not assume the paper’s lower-bound theorem.",
+      "hypotheses": "Both constants are strictly positive. Requiring the threshold to be at least two restricts the estimates to the domain of Definition 1.",
+      "nonvacuity": "The set of lengths at or above any chosen natural threshold is unbounded and contains the threshold itself.",
+      "quantifiers": "For each allowed polynomial there are two positive real constants and one natural threshold. The bounds must hold for every natural length at or above it.",
+      "scope_and_credit": "The positive constants and eventual quantifier are explicitly in Conjecture 3. Their dependence on the polynomial agrees with the surrounding scope of Theorem 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree two the proposed exponent is one fourth. The degree condition excludes a zero denominator and the prefix condition excludes a zero power base.",
+      "clause": "two-sided-bounds",
+      "conclusion": "The lower estimate compares the lower constant times the power with complexity. The upper estimate compares complexity with the upper constant times the same power.",
+      "definitions": "Both powers are real powers with exponent one divided by twice the polynomial degree. The natural prefix length and natural complexity are cast into the reals.",
+      "dependencies": "The expression uses Mathlib real powers and ordinary order. The original Theorem 2 supports the left inequality, and the later square result supplies the disproof.",
+      "hypotheses": "The polynomial has degree at least two and all tested prefix lengths are at least two, so the denominator and the real power base are positive.",
+      "nonvacuity": "The square polynomial is in scope, so the upper estimate has testable content. The upstream square lower bound contradicts this estimate eventually.",
+      "quantifiers": "Every prefix length covered by the eventual quantifier must satisfy the lower and upper estimates simultaneously for the same polynomial.",
+      "scope_and_credit": "The submitted proposition preserves the positive two-sided Conjecture 3. The later refutation addresses the upper inequality for the admissible square counterexample.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eeeec6bba9cf03b22c6e0ea84bb86037fee732ca626753561ce091ff17faaa5b",
+  "repository": "lean4human/L4H-20261210-235913-95EE-ZeckendorfPolynomialMaximumOrderComplexity",
+  "reviewer_operation": "site-review-kNAJrpgwRr4xzsjn-DmR81v3WJbvRDUFuucXrcDoJVk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review tracks the entire two-sided Conjecture 3 from the original June 2021 preprint. The polynomial class comes from Section 1.3, the binary word from Definition 5 and the digit-sum passage, and the feedback rule and both boundary cases from Definition 1. The frozen target covers every polynomial in that class and puts both bounds under the same eventual quantifier. Theorem 2 establishes the lower estimate in the original work. The later square refutation uses a polynomial within the stated class and directly defeats the upper estimate.",
+  "source_digest": "f51337f896a03ab9dfec5bc31176af6978577e14e7168928ca8cda0382c91dc4",
+  "target_id": "proposition"
+}
