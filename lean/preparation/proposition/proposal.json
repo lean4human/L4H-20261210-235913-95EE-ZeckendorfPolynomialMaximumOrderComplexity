@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do the following two bounds hold for every monic polynomial $P\\in\\mathbb Z[X]$ of degree $d\\ge 2$ with $P(\\mathbb N_0)\\subseteq\\mathbb N_0$?",
+      "id": "polynomial-domain",
+      "lean_fragment": "exact ∀ P : Polynomial ℤ, P.Monic → 2 ≤ P.natDegree →\n    (∀ n : ℕ, 0 ≤ P.eval (n : ℤ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use $F_0=0$, $F_1=1$, and $F_{j+2}=F_{j+1}+F_j$ for $j\\ge 0$. For $n\\in\\mathbb N_0$, the Zeckendorf expansion is the unique finite sum of distinct $F_j$ with $j\\ge 2$ and no consecutive indices. Let $s_Z(n)$ count the summands, with $s_Z(0)=0$.",
+      "id": "zeckendorf-digits",
+      "lean_fragment": "let polynomialBit (P : Polynomial ℤ) (n : ℕ) : ZMod 2 :=\n    (Nat.zeckendorf (P.eval (n : ℤ)).toNat).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $S_{Z,P}=(s_Z(P(n))\\bmod 2)_{n\\ge 0}$.",
+      "id": "sampled-word",
+      "lean_fragment": "let polynomialBit (P : Polynomial ℤ) (n : ℕ) : ZMod 2 :=\n    (Nat.zeckendorf (P.eval (n : ℤ)).toNat).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a sequence $S=(s_i)_{i\\ge 0}$ over $\\mathbb F_2$ and $N\\ge 2$, suppose the first $N-1$ terms are not all equal. Then $M(S,N)$ is the least positive integer $m$ for which some $f\\in\\mathbb F_2[x_1,\\ldots,x_m]$ satisfies\n$$\ns_{i+m}=f(s_i,\\ldots,s_{i+m-1})\\qquad\\text{for every }i\\ge 0\\text{ with }i+m<N.\n$$",
+      "id": "least-positive-feedback",
+      "lean_fragment": "let fits (s : ℕ → ZMod 2) (N m : ℕ) : Prop :=\n    ∃ p : MvPolynomial (Fin m) (ZMod 2),\n      ∀ i : ℕ, i + m < N → s (i + m) = MvPolynomial.eval (fun j => s (i + j.val)) p\n  let complexity (s : ℕ → ZMod 2) (N : ℕ) : ℕ :=\n    if N < 2 then 0\n    else if ∀ i < N - 1, s i = s 0 then\n      if s (N - 1) = s 0 then 0 else N - 1\n    else\n      Nat.find (show ∃ m, 0 < m ∧ fits s N m from\n        ⟨N + 1, by omega, 0, fun i hi => by omega⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If the first $N-1$ terms all equal $a$, set $M(S,N)=0$ when $s_{N-1}=a$ and $M(S,N)=N-1$ when $s_{N-1}\\ne a$.",
+      "id": "constant-prefix",
+      "lean_fragment": "if N < 2 then 0\n    else if ∀ i < N - 1, s i = s 0 then\n      if s (N - 1) = s 0 then 0 else N - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that there are positive real constants $c,C$ and an integer $N_0\\ge 2$, which may depend on $P$, such that for every integer $N\\ge N_0$,",
+      "id": "eventual-quantifiers",
+      "lean_fragment": "∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ N₀ : ℕ, 2 ≤ N₀ ∧ ∀ N ≥ N₀,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "cN^{1/(2d)}\\le M(S_{Z,P},N)\\le CN^{1/(2d)}.",
+      "id": "two-sided-bounds",
+      "lean_fragment": "c * (N : ℝ) ^ (1 / (2 * P.natDegree) : ℝ) ≤\n          (complexity (polynomialBit P) N : ℝ) ∧\n      (complexity (polynomialBit P) N : ℝ) ≤ C * (N : ℝ) ^ (1 / (2 * P.natDegree) : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1ab208db4e1cfb3c3f545a6d7ce92a21d2faf008",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the full two-sided conjecture for monic integer polynomials of degree at least two that take nonnegative values at every natural input. It includes both constant-history conventions for maximum order complexity and allows the two positive constants and the threshold to depend on the polynomial.",
+      "credit": "Damien Jamet, Pierre Popoli and Thomas Stoll posed Conjecture 3 and proved its lower bound in Theorem 2. Trureturing later refuted the conjecture with the monic square polynomial, whose cube-root lower bound exceeds every eventual fourth-root upper bound. The Trureturing Blueprint relates its Lucas-number construction to Thomas Stoll’s Proposition 2.5.",
+      "motivation": "The maximum order complexity measures how much recent history a feedback rule needs to generate a finite prefix. The authors asked whether their lower-bound exponent already gives the growth rate after sampling the Zeckendorf parity sequence at polynomial values.",
+      "statement": "Do the following two bounds hold for every monic polynomial $P\\in\\mathbb Z[X]$ of degree $d\\ge 2$ with $P(\\mathbb N_0)\\subseteq\\mathbb N_0$? Write $S_{Z,P}=(s_Z(P(n))\\bmod 2)_{n\\ge 0}$. The conjecture asserts that there are positive real constants $c,C$ and an integer $N_0\\ge 2$, which may depend on $P$, such that for every integer $N\\ge N_0$,\n$$\ncN^{1/(2d)}\\le M(S_{Z,P},N)\\le CN^{1/(2d)}.\n$$",
+      "title": "Maximum order complexity of polynomial Zeckendorf subsequences"
+    },
+    "zh": {
+      "contribution": "冻结命题完整形式化猜想的双边界，涵盖次数至少为二且在每个非负整数处都取非负值的首一整系数多项式。最大阶复杂度包括历史为常值的两种约定。两个正实常数和起始阈值都可以依赖多项式。",
+      "credit": "Damien Jamet、Pierre Popoli 和 Thomas Stoll 提出猜想 3，并在定理 2 中证明下界。Trureturing 后来以首一平方多项式否证猜想，其立方根下界超过任何最终成立的四次方根上界。Trureturing 的蓝图将所用的卢卡斯数构造与 Thomas Stoll 的命题 2.5 联系起来。",
+      "motivation": "最大阶复杂度衡量生成有限序列前缀时，反馈规则需要记住多长的历史。原作者询问，对 Zeckendorf 数位和的奇偶序列按多项式取值采样后，他们下界中的指数是否就是复杂度的增长阶。",
+      "statement": "设 $P\\in\\mathbb Z[X]$ 为次数 $d\\ge 2$ 的首一多项式，且 $P(\\mathbb N_0)\\subseteq\\mathbb N_0$。令 $S_{Z,P}=(s_Z(P(n))\\bmod 2)_{n\\ge 0}$。对每个这样的 $P$，是否存在可依赖于 $P$ 的正实数 $c,C$ 和整数 $N_0\\ge 2$，使每个整数 $N\\ge N_0$ 都满足\n$$\ncN^{1/(2d)}\\le M(S_{Z,P},N)\\le CN^{1/(2d)}\\;?\n$$",
+      "title": "Zeckendorf 多项式子序列的最大阶复杂度"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-235913-95EE-ZeckendorfPolynomialMaximumOrderComplexity",
+  "review_scope": {
+    "boundary_cases": "The target includes zero among the sample indices and values. Both constant-history cases follow Definition 1 at length two and above. One can always choose an eventual threshold at least two.",
+    "correspondence": {
+      "conclusion": "For each polynomial there exist two strictly positive real constants and a threshold such that every longer prefix satisfies both weak inequalities at the stated exponent.",
+      "correspondence": "The frozen manuscript and Lean target agree on the polynomial domain, the sampled sequence, the finite-prefix feedback definition, and the quantifier order and direction of both estimates.",
+      "definitions": "Definition 1 on page two specifies least positive feedback on the nonconstant-history branch and the two constant-history cases. Definition 5 and the digit-sum passage on pages four and five prescribe the Fibonacci convention and parity sequence.",
+      "hypotheses": "Section 1.3 on page six specifies monic integer polynomials preserving the nonnegative integers for the sampled word used in the conjecture. The conjecture requires degree at least two.",
+      "reviewer": "site-review-kNAJrpgwRr4xzsjn-DmR81v3WJbvRDUFuucXrcDoJVk",
+      "scope": "The target is the complete original conjecture. The monic square polynomial in the later Trureturing result supplies a counterexample to the upper estimate for that full universal claim.",
+      "source_statement": "Jamet, Popoli and Stoll’s arXiv version one, Section 3.2, Conjecture 3 on page eighteen, asks for the two eventual bounds with exponent one divided by twice the polynomial degree."
+    },
+    "dependencies": "The frozen Lean input imports Mathlib, including the canonical Zeckendorf expansion, multivariable polynomial evaluation and real powers. The separate candidate disproof uses the pinned Trureturing square-subsequence lower bound.",
+    "domains": "Polynomial coefficients and evaluation are integral. Sample indices, legal values and prefix lengths are natural numbers. Bits lie in the field with two elements. Both estimates and their constants are real.",
+    "nonvacuity": "The monic square polynomial is admissible. Prefix lengths above a natural threshold are unbounded. The least-feedback definition also has a witness at length one more than the prefix length.",
+    "preparer": "site-publication-1ab208db4e1cfb3c3f545a6d7ce92a21d2faf008",
+    "reviewer": "site-review-kNAJrpgwRr4xzsjn-DmR81v3WJbvRDUFuucXrcDoJVk",
+    "source_sha256": "f51337f896a03ab9dfec5bc31176af6978577e14e7168928ca8cda0382c91dc4",
+    "target_digest": "6ba57e07956168309d14b92d48543c9641c056387ccf73ffd0306dd4ba778e6d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Damien Jamet",
+      "Pierre Popoli",
+      "Thomas Stoll"
+    ],
+    "locator": "arXiv preprint 2106.09959, version 1, Section 3.2, Conjecture 3, page 18. The polynomial class is specified in Section 1.3, page 6, and maximum order complexity in Definition 1, page 2.",
+    "path": "README.md",
+    "prior_credit": "Jamet, Popoli and Stoll stated the conjecture and proved its lower bound in Theorem 2. TrureTuring refuted the conjecture using a cube root lower bound for the square subsequence, with a Lucas number construction related to Stoll’s Proposition 2.5.",
+    "revision": "1ab208db4e1cfb3c3f545a6d7ce92a21d2faf008",
+    "sha256": "f51337f896a03ab9dfec5bc31176af6978577e14e7168928ca8cda0382c91dc4"
+  },
+  "source_digest": "f51337f896a03ab9dfec5bc31176af6978577e14e7168928ca8cda0382c91dc4",
+  "sources": {
+    "README.md": {
+      "sha256": "f51337f896a03ab9dfec5bc31176af6978577e14e7168928ca8cda0382c91dc4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let fits (s : ℕ → ZMod 2) (N m : ℕ) : Prop :=\n    ∃ p : MvPolynomial (Fin m) (ZMod 2),\n      ∀ i : ℕ, i + m < N → s (i + m) = MvPolynomial.eval (fun j => s (i + j.val)) p\n  let complexity (s : ℕ → ZMod 2) (N : ℕ) : ℕ :=\n    if N < 2 then 0\n    else if ∀ i < N - 1, s i = s 0 then\n      if s (N - 1) = s 0 then 0 else N - 1\n    else\n      Nat.find (show ∃ m, 0 < m ∧ fits s N m from\n        ⟨N + 1, by omega, 0, fun i hi => by omega⟩)\n  let polynomialBit (P : Polynomial ℤ) (n : ℕ) : ZMod 2 :=\n    (Nat.zeckendorf (P.eval (n : ℤ)).toNat).length\n  exact ∀ P : Polynomial ℤ, P.Monic → 2 ≤ P.natDegree →\n    (∀ n : ℕ, 0 ≤ P.eval (n : ℤ)) →\n    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ N₀ : ℕ, 2 ≤ N₀ ∧ ∀ N ≥ N₀,\n      c * (N : ℝ) ^ (1 / (2 * P.natDegree) : ℝ) ≤\n          (complexity (polynomialBit P) N : ℝ) ∧\n      (complexity (polynomialBit P) N : ℝ) ≤ C * (N : ℝ) ^ (1 / (2 * P.natDegree) : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "6ba57e07956168309d14b92d48543c9641c056387ccf73ffd0306dd4ba778e6d"
+  },
+  "target_id": "proposition"
+}
